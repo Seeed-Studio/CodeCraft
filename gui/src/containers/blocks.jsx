@@ -23,6 +23,11 @@ import { STAGE_DISPLAY_SIZES } from '../lib/layout-constants';
 
 import codeEditor from '../lib/code-editor/code-editor.js';
 import toCode from '../lib/to-code.js';
+import {getFamily, getSnapshot, setCodeRefresher, setToolboxRefresher, subscribe, syncWorkspace} from '../lib/xiao-grove-ports.js';
+import {cardForType, setSensorCardOpener} from '../lib/grove-catalog.js';
+import GroveCard from '../components/grove-card/grove-card.jsx';
+import GroveInfoBar from '../components/grove-info-bar/grove-info-bar.jsx';
+import blocksStyles from '../components/blocks/blocks.css';
 import extensionTags from '../lib/libraries/devices/extension-tags';
 
 import { connect } from 'react-redux';
@@ -205,7 +210,10 @@ class Blocks extends React.Component {
 
             'handleLoadCdcModels',
             'handleLoadBittleCdcModels',
-            'handleRestoreFactorySettings'
+            'handleRestoreFactorySettings',
+            'onGroveDoubleClick',
+            'onGroveHover',
+            'closeSensorCard'
         ]);
         this.ScratchBlocks.prompt = this.handlePromptStart;
         this.ScratchBlocks.statusButtonCallback = this.handleConnectionModalStart;
@@ -214,8 +222,12 @@ class Blocks extends React.Component {
         this.state = {
             workspaceMetrics: {},
             prompt: null,
-            connectionModal: null
+            connectionModal: null,
+            sensorCard: null,
+            sensorInfo: null,
+            groveNotices: (getSnapshot().unassigned || []).slice()
         };
+        setSensorCardOpener(card => this.setState({sensorCard: card}));
         this.onTargetsUpdate = debounce(this.onTargetsUpdate, 100);
         this.toolboxUpdateQueue = [];
     }
@@ -236,6 +248,13 @@ class Blocks extends React.Component {
         );
 
         this.workspace = this.ScratchBlocks.inject(this.blocks, workspaceConfig);
+        this.blocks.addEventListener('dblclick', this.onGroveDoubleClick);
+        this.blocks.addEventListener('mouseover', this.onGroveHover);
+        this.unsubscribePorts = subscribe(snapshot => {
+            const notices = snapshot.unassigned || [];
+            const same = notices.join('\n') === (this.state.groveNotices || []).join('\n');
+            if (!same) this.setState({groveNotices: notices.slice()});
+        });
         this.workspace.registerButtonCallback('trainOnclick', this.handleTrainOnclick);
         this.workspace.registerButtonCallback('trainVideoOnclick', this.handleTrainVideoOnclick);
         this.workspace.registerButtonCallback('recognizeVideoOnclick', this.handleRecognizeVideoOnclick);
@@ -415,6 +434,9 @@ class Blocks extends React.Component {
         return (
             this.state.prompt !== nextState.prompt ||
             this.state.connectionModal !== nextState.connectionModal ||
+            this.state.sensorCard !== nextState.sensorCard ||
+            this.state.sensorInfo !== nextState.sensorInfo ||
+            this.state.groveNotices !== nextState.groveNotices ||
             this.props.isVisible !== nextProps.isVisible ||
             this.props.toolboxXML !== nextProps.toolboxXML ||
             this.props.extensionLibraryVisible !== nextProps.extensionLibraryVisible ||
@@ -469,6 +491,14 @@ class Blocks extends React.Component {
         }
     }
     componentWillUnmount() {
+        setCodeRefresher(null);
+        setToolboxRefresher(null);
+        setSensorCardOpener(null);
+        if (this.unsubscribePorts) this.unsubscribePorts();
+        if (this.blocks) {
+            this.blocks.removeEventListener('dblclick', this.onGroveDoubleClick);
+            this.blocks.removeEventListener('mouseover', this.onGroveHover);
+        }
         this.detachVM();
         //移除workspace button事件监听  Remove workspace button listeners
         this.workspace.removeButtonCallback('trainOnclick');
@@ -539,6 +569,7 @@ class Blocks extends React.Component {
     setCode(args) {
         if (!args) return;
         if (!this.props.vm.editingTarget) return;
+        syncWorkspace(this.workspace);
         let deviceId = this.props.vm.editingTarget.getDeviceId();
         let code = toCode(this.ScratchBlocks, this.workspace, deviceId);
         codeEditor.setValue(code);
@@ -571,12 +602,15 @@ class Blocks extends React.Component {
                 break;
         }
         //device变化时 生成code代码  When device changed, generate code
+        syncWorkspace(this.workspace);
         codeEditor.setValue(toCode(this.ScratchBlocks, this.workspace, deviceId));
     }
 
     attachVM() {
         // 代码生成相关  Code generating
         this.workspace.addChangeListener(this.setCode);
+        setCodeRefresher(() => this.setCode({type: 'xiao-board'}));
+        setToolboxRefresher(() => this.onWorkspaceUpdateWithDeviceModeChanged());
         this.workspace.addChangeListener(this.props.vm.blockListener);
         this.flyoutWorkspace = this.workspace
             .getFlyout()
@@ -671,10 +705,24 @@ class Blocks extends React.Component {
     onVisualReport(data) {
         this.workspace.reportValue(data.id, data.value);
     }
+    boardTarget () {
+        const vm = this.props.vm;
+        const runtime = vm && vm.runtime;
+        if (!runtime || !runtime.targets) return vm && vm.editingTarget;
+        const device = runtime.targets.find(target =>
+            target && !target.isStage && target.getType && target.getType() === 'device'
+        );
+        if (!device) return vm.editingTarget;
+        if (!vm.editingTarget || vm.editingTarget.id !== device.id) {
+            vm.setEditingTargetForDevice(device.id);
+            vm.setEditingTarget(device.id);
+        }
+        return device;
+    }
     onWorkspaceUpdate(data) {
-        // When we change sprites, update the toolbox to have the new sprite's blocks
-        if (this.props.vm.editingTarget) {
-            const target = this.props.vm.editingTarget;
+        // I blocchi degli sprite non si usano: la paletta è sempre quella della scheda.
+        const target = this.boardTarget();
+        if (target) {
             const isOnline = this.props.vm.debugMode === 1;
             const tagsObject = target.getType() === 'sprite' ?
                 extensionTags[1000] : extensionTags[target.getDeviceId()];
@@ -689,6 +737,7 @@ class Blocks extends React.Component {
                     extension: {
                         isOnline: isOnline,
                         key: target.getDeviceId(),
+                        family: getFamily(),
                         xml: dynamicBlocksXML
                     },
                 }
@@ -739,7 +788,7 @@ class Blocks extends React.Component {
      */
     onWorkspaceUpdateWithDeviceModeChanged() {
         const runtime = this.props.vm.runtime;
-        const target = runtime.getEditingTarget() || runtime.getTargetForStage();
+        const target = this.boardTarget() || runtime.getEditingTarget() || runtime.getTargetForStage();
         if (target) {
             const isOnline = this.props.debugMode === 1;
             const tagsObject = target.getType() === 'sprite' ?
@@ -754,6 +803,7 @@ class Blocks extends React.Component {
                     extension: {
                         isOnline: isOnline,
                         key: target.getDeviceId(),
+                        family: getFamily(),
                         xml: dynamicBlocksXML
                     },
                 }
@@ -769,7 +819,7 @@ class Blocks extends React.Component {
         this.ScratchBlocks.defineBlocksWithJsonArray(blocksInfo.map(blockInfo => blockInfo.json).filter(x => x));
         // update the toolbox view: this can be skipped if we're not looking at a target, etc.
         const runtime = this.props.vm.runtime;
-        const target = runtime.getEditingTarget() || runtime.getTargetForStage();
+        const target = this.boardTarget() || runtime.getEditingTarget() || runtime.getTargetForStage();
         if (target) {
             const tagsObject = target.getType() === 'sprite' ?
                 extensionTags[1000] : extensionTags[target.getDeviceId()];
@@ -782,6 +832,7 @@ class Blocks extends React.Component {
                     isStage: target.isStage,
                     extension: {
                         key: target.getDeviceId(),
+                        family: getFamily(),
                         xml: dynamicBlocksXML
                     },
                 }
@@ -1035,6 +1086,44 @@ class Blocks extends React.Component {
     }
     setBlocks(blocks) {
         this.blocks = blocks;
+    }
+    blockOnElement (el) {
+        if (!el) return null;
+        if (el.tooltip && el.tooltip.type) return el.tooltip;
+        if (el.classList && el.classList.contains('blocklyDraggable')) {
+            const path = el.querySelector('.blocklyPath');
+            if (path && path.tooltip && path.tooltip.type) return path.tooltip;
+        }
+        return null;
+    }
+    onGroveDoubleClick (event) {
+        let el = event.target;
+        let found = null;
+        while (el && el !== this.blocks) {
+            const block = this.blockOnElement(el);
+            if (block && cardForType(block.type)) found = block;
+            el = el.parentNode;
+        }
+        if (!found) return;
+        const card = cardForType(found.type);
+        this.setState({sensorCard: card, sensorInfo: card});
+    }
+    onGroveHover (event) {
+        let el = event.target;
+        while (el && el !== this.blocks) {
+            const block = this.blockOnElement(el);
+            if (block && cardForType(block.type)) {
+                const card = cardForType(block.type);
+                if (!this.state.sensorInfo || this.state.sensorInfo.id !== card.id) {
+                    this.setState({sensorInfo: card});
+                }
+                return;
+            }
+            el = el.parentNode;
+        }
+    }
+    closeSensorCard () {
+        this.setState({sensorCard: null});
     }
     handlePromptStart(message, defaultValue, callback, optTitle, optVarType) {
         const p = { prompt: { callback, message, defaultValue } };
@@ -1333,11 +1422,15 @@ class Blocks extends React.Component {
         } = this.props;
         /* eslint-enable no-unused-vars */
         return (
-            <div>
+            <div className={blocksStyles.frame}>
                 <BlocksComponent
                     isVisible={isVisible}
                     componentRef={this.setBlocks}
                     {...props}
+                />
+                <GroveInfoBar
+                    card={this.state.sensorInfo}
+                    notices={this.state.groveNotices}
                 />
                 {this.state.prompt ? (
                     <Prompt
@@ -1348,6 +1441,12 @@ class Blocks extends React.Component {
                         title={this.state.prompt.title}
                         onCancel={this.handlePromptClose}
                         onOk={this.handlePromptCallback}
+                    />
+                ) : null}
+                {this.state.sensorCard ? (
+                    <GroveCard
+                        card={this.state.sensorCard}
+                        onClose={this.closeSensorCard}
                     />
                 ) : null}
                 {this.state.connectionModal ? (

@@ -1,0 +1,75 @@
+.bar {
+    flex-shrink: 0;
+    height: 6.6rem;
+    display: flex;
+    background: #fff;
+    border-top: 1px solid #e8eff7;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #575e75;
+}
+
+.sensor {
+    flex: 1;
+    min-width: 0;
+    padding: 0.45rem 0.9rem 0.5rem;
+}
+
+.notices {
+    width: 16rem;
+    flex-shrink: 0;
+    padding: 0.45rem 0.9rem 0.5rem;
+    border-left: 1px solid #e8eff7;
+    overflow: auto;
+}
+
+.kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8fa0b5;
+    margin-bottom: 0.2rem;
+}
+
+.name {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.sentence {
+    margin: 0.15rem 0 0.25rem;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+    font-size: 0.75rem;
+}
+
+.meta a {
+    color: #4c97ff;
+    text-decoration: none;
+}
+
+.empty {
+    margin: 0.2rem 0 0;
+    font-size: 0.8rem;
+}
+
+.notices ul {
+    margin: 0;
+    padding-left: 1rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+}
+
+.notices li {
+    margin: 0.1rem 0;
+}

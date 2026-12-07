@@ -3,7 +3,7 @@
 @import "../../css/z-index.css";
 
 .device-selector-wrapper {
-  width: 16rem;
+  width: 20rem;
   display: flex;
   flex-direction: column;
   user-select: none;

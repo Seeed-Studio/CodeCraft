@@ -1,11 +1,9 @@
 import arduino from './arduino/inject.js';
-import grovejoint from './grovejoint/inject.js';
 import wioterminal from './wioterminal/inject.js';
 
 export default Blockly => {
     init(Blockly);
     arduino(Blockly);
-    grovejoint(Blockly);
     wioterminal(Blockly);
 }
 

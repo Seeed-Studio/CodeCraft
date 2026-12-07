@@ -1,5 +1,7 @@
 // import ScratchBlocks from '../../../../blocks';
 
+import {groveToolboxXML} from '../grove-engine.js';
+
 const categorySeparator = '<sep gap="36"/>';
 
 const blockSeparator = '<sep gap="36"/>'; // At default scale, about 28px
@@ -8,13 +10,11 @@ const search = function() {
     return `<category name="%{BKY_CATEGORY_SEARCH}" id="search"></category>`;
 }
 
-const system = function () {
-    return `
-    <category name="%{BKY_CATEGORY_WIO_TERMINAL_SYSTEM}" colour="#5B96FF" secondaryColour="#4B7DD7" id="system">
-        <block type="system_wioterminal_setup_loop"/>
+const system = function (family) {
+    const onboard = family === 'xiao' ? '' : `
         <block type="system_wioterminal_speaker_playnote"/>
-        <block type="system_wioterminal_3_axis_accelerometer"/>    
-        <block type="system_wioterminal_light_sensor"/>   
+        <block type="system_wioterminal_3_axis_accelerometer"/>
+        <block type="system_wioterminal_light_sensor"/>
         <block type="system_wioterminal_button_pressed"/>
         <block type="system_wioterminal_5way_switch_pressed"/>
         <block type="system_wioterminal_infrared_send">
@@ -30,6 +30,11 @@ const system = function () {
             </value>
         </block>
         <block type="system_wioterminal_sound_sensor"/>
+    `;
+    return `
+    <category name="%{BKY_CATEGORY_WIO_TERMINAL_SYSTEM}" colour="#5B96FF" secondaryColour="#4B7DD7" id="system">
+        <block type="system_wioterminal_setup_loop"/>
+        ${onboard}
     </category>
     `;
 }
@@ -621,6 +626,7 @@ const grove = function () {
         </block>
         <block type="grove_wioterminal_rtc_getdate"/>
         <block type="grove_wioterminal_rtc_gettime"/>
+        ${groveToolboxXML()}
     </category>
     `;
 };
@@ -783,12 +789,15 @@ const makeToolboxXML = function (extension) {
     } = extension;
 
     const gap = [categorySeparator];
+    const family = extension && extension.family;
 
     const everything = [
         xmlOpen,
         search(), gap,
-        system(), gap,
-        display(), gap,
+        system(family), gap
+    ];
+    if (family !== 'xiao') everything.push(display(), gap);
+    everything.push(
         serial(), gap,
 
         control(), gap,
@@ -799,7 +808,7 @@ const makeToolboxXML = function (extension) {
         azureIoT(), gap,
         json(), gap,
         mqtt()
-    ];
+    );
 
     if (xml) {
         everything.push(gap, xml);

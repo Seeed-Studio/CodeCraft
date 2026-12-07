@@ -1,0 +1,94 @@
+.wrap {
+    padding: 0.714rem 0.714rem 0;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 2px solid rgba(232, 239, 247, 1);
+    border-radius: 0.714rem;
+    background: #fff;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+}
+
+.card:hover {
+    border-color: #4c97ff;
+}
+
+.icon {
+    width: 64px;
+    height: 43px;
+    margin: 0.675rem;
+    object-fit: contain;
+}
+
+.name {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.75rem;
+    color: #575e75;
+}
+
+.menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel {
+    width: 32rem;
+    background: #f2f7fb;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    padding: 1.2rem 1.2rem 1.4rem;
+}
+
+.title {
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #575e75;
+    margin-bottom: 1rem;
+}
+
+.choices {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.choice {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    border: 2px solid #e8eff7;
+    border-radius: 0.7rem;
+    background: #fff;
+    cursor: pointer;
+    padding: 0.8rem 0.6rem 0.7rem;
+    color: #575e75;
+    font-size: 0.85rem;
+}
+
+.choice img {
+    width: 100%;
+    height: 7.5rem;
+    object-fit: contain;
+}
+
+.choice-on {
+    border-color: #4c97ff;
+    background: #e8f4ff;
+    color: #2d6fbf;
+    font-weight: 700;
+}

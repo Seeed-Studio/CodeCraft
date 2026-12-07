@@ -1,5 +1,20 @@
 @import "../../css/units.css";
 @import "../../css/colors.css";
+.frame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.blocks {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
 .blocks :global(.injectionDiv) {
   position: absolute;
   top: 0;

@@ -1,0 +1,72 @@
+.menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel {
+    width: 26rem;
+    max-width: calc(100% - 2rem);
+    background: #f2f7fb;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    padding: 1.2rem 1.3rem 1.1rem;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #575e75;
+}
+
+.title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+}
+
+.sentence {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.port {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+}
+
+.library {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+}
+
+.wiki,
+.close {
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.8rem;
+    cursor: pointer;
+}
+
+.wiki {
+    background: #4c97ff;
+    color: #fff;
+    text-decoration: none;
+}
+
+.close {
+    background: #fff;
+    color: #575e75;
+    border: 2px solid #e8eff7;
+}

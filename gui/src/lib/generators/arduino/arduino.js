@@ -290,7 +290,13 @@ const motorCode = (motor = '1') => {
 
 export default (Blockly) => {
 
-    Blockly.Arduino['text'] = Blockly.C['text'];
+    Blockly.Arduino['text'] = function (block) {
+        var code = Blockly.Arduino.quote_(block.getFieldValue('TEXT'));
+        return [code, Blockly.Arduino.ORDER_ATOMIC];
+    };
+    Blockly.Arduino['text12'] = Blockly.Arduino['text'];
+    Blockly.Arduino['text31'] = Blockly.Arduino['text'];
+    Blockly.Arduino['text32'] = Blockly.Arduino['text'];
 
     /* 数字输出 -------------------------------------------------- */
     Blockly.Arduino['motion_arduino_figure_output'] = function (block) {

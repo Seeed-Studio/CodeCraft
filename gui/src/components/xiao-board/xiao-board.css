@@ -1,0 +1,99 @@
+.board {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem 0.6rem;
+}
+
+.switcher {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.switch {
+    flex: 1;
+    border: 1px solid #c5ced6;
+    background: #f4f7fb;
+    color: #3c4a5a;
+    border-radius: 0.35rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    padding: 0.35rem 0.3rem;
+    cursor: pointer;
+}
+
+.switch-on {
+    background: #4c97ff;
+    border-color: #4c97ff;
+    color: #fff;
+}
+
+.portrait {
+    position: relative;
+    width: 100%;
+    aspect-ratio: calc(var(--oh) / var(--ow));
+    background: #eef2f6;
+    border-radius: 0.35rem;
+    overflow: hidden;
+}
+
+.spin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--ow) / var(--oh) * 100%);
+    height: calc(var(--oh) / var(--ow) * 100%);
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.art {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.xiao {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.xiao img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 83%;
+    height: 121%;
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.slot {
+    position: absolute;
+    z-index: 3;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    max-width: 5.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #9aa8b5;
+    border-radius: 0.25rem;
+    color: #3c4a5a;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    padding: 0.05rem 0.28rem;
+    pointer-events: none;
+}
+
+.slot-busy {
+    background: #ffe08a;
+    border-color: #c48a00;
+    color: #3a2a00;
+    font-weight: 700;
+}
+
+.unassigned {
+    font-size: 0.68rem;
+    color: #8a3b12;
+    line-height: 1.3;
+}

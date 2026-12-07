@@ -14,7 +14,7 @@ var postcssImport = require('postcss-import');
 
 const base = {
     mode: process.env.NODE_ENV === 'production' ? 'production' : 'development',
-    devtool: 'cheap-module-source-map',
+    devtool: process.env.NODE_ENV === 'production' ? false : 'cheap-module-source-map',
     devServer: {
         contentBase: path.resolve(__dirname, 'build'),
         host: '0.0.0.0',
@@ -183,6 +183,10 @@ module.exports = [
                     {
                         from: 'static',
                         to: 'static'
+                    },
+                    {
+                        from: path.resolve(__dirname, '../main/static/monaco'),
+                        to: 'static/monaco'
                     }
                 ]
             }),

@@ -38,16 +38,6 @@ import Cards from '../../containers/cards.jsx';
 import Alerts from '../../containers/alerts.jsx';
 import DragLayer from '../../containers/drag-layer.jsx';
 import ToastComponent, { toasts } from '../toast-special/toast.jsx';
-import GraphTrainingModal from '../graph-training-modal/graph-training-modal.jsx';
-import TrainVideoModal from '../video-modal/train-video-modal.jsx';
-import RecognizeVideoModal from '../video-modal/recognize-video-modal.jsx';
-import ThreeAxisAccelerometerModal from '../three-axis-accelerometer-modal/three-axis-accelerometer-modal.jsx';
-import MeteostationModal from '../meteostation-modal/meteostation-modal.jsx';
-import CreateSkillModal from '../create-skill-modal/create-skill-modal.jsx'
-import CailbrateModal from '../cailbrate-modal/cailbrate-modal.jsx'
-import SerialChartModal from '../serial-chart-modal/serial-chart-modal.jsx';
-
-import ModelControl from '../../containers/models-ctrl.jsx';
 
 import layout, { STAGE_SIZE_MODES } from '../../lib/layout-constants';
 import { resolveStageSize } from '../../lib/screen-utils';
@@ -260,34 +250,12 @@ const GUIComponent = props => {
                                                 id="gui.mainTab.deviceLabel"
                                             />
                                         </Tab>
-                                        <Tab className={tabClassNames.tab}>
-                                            <FormattedMessage
-                                                defaultMessage="Stage"
-                                                description=""
-                                                id="gui.mainTab.stageLabel"
-                                            />
-                                        </Tab>
                                     </TabList>
                                     <TabPanel className={tabClassNames.tabPanel}>
                                         <DeviceTab
                                             vm={vm}
                                             stageSize={stageSize}
                                         />
-                                    </TabPanel>
-                                    <TabPanel className={tabClassNames.tabPanel}>
-                                        <Box className={classNames(styles.stageAndTargetWrapper)}>
-                                            <StageWrapper
-                                                isRendererSupported={isRendererSupported}
-                                                stageSize={stageSize}
-                                                vm={vm}
-                                            />
-                                            <Box className={styles.targetWrapper}>
-                                                <TargetPane
-                                                    stageSize={stageSize}
-                                                    vm={vm}
-                                                />
-                                            </Box>
-                                        </Box>
                                     </TabPanel>
                                 </Tabs>
                                 {(activeTabIndex === COSTUMES_TAB_INDEX
@@ -333,39 +301,11 @@ const GUIComponent = props => {
                                         <UploadCode />
                                     </Box>
                                 } */}
-                                {
-                                    serialChartModalVisible && <SerialChartModal vm={vm} />
-                                }
                             </Box>
                         </Box>
                     </Box>
                     <DragLayer />
                     <ToastComponent />
-                    {
-                        <GraphTrainingModal hidden={!trainModalVisible} vm={vm}></GraphTrainingModal>
-                    }
-                    {
-                        <TrainVideoModal hidden={!trainVideoModalVisible} vm={vm}></TrainVideoModal>
-                    }
-                    {
-                        <RecognizeVideoModal hidden={!recognizeVideoModalVisible} vm={vm}></RecognizeVideoModal>
-                    }
-                    {
-                        threeAxisAccelerometerModalVisible&&<ThreeAxisAccelerometerModal hidden={!threeAxisAccelerometerModalVisible} vm={vm}></ThreeAxisAccelerometerModal>
-                    }
-                    {
-                        meteostationModalVisible&&<MeteostationModal hidden={!meteostationModalVisible} vm={vm}></MeteostationModal>
-                    }
-                    {
-                        createSkillModalVisible&&<CreateSkillModal hidden={!createSkillModalVisible} vm={vm}></CreateSkillModal>
-                    }
-                    {
-                        cailbrateModalVisible&&<CailbrateModal hidden={!cailbrateModalVisible} vm={vm}></CailbrateModal>
-                    }
-                    {/* 模型扩展界面 */}
-                    {imageModelsVisiabel && <ModelControl type={0} />}
-                    {objectModelsVisiabel && <ModelControl type={1} />}
-                    {trainModelsVisiabel && <ModelControl type={2} />}
                 </Box>
             );
     }}</MediaQuery >);

@@ -226,7 +226,7 @@ export default [
         name: 'Wio Terminal',
         objName: 'Wio Terminal',
         iconURL: wioTerminalIcon,
-        featured: false,
+        featured: true,
         connectState: 0,
         type: 'device',
         tags: [],
@@ -244,4 +244,4 @@ export default [
         spriteInfo: {},
         enabled: true
     }
-];
+].filter(device => device.id === 1010);

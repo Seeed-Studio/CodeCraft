@@ -6,7 +6,8 @@ import G0HoldMethodComponent from '../g0-hold-method/g0-hold.jsx';
 import React from 'react';
 import { defineMessages, FormattedMessage, intlShape, injectIntl } from 'react-intl';
 import Divider from '../divider/divider.jsx';
-import DeviceListComponent from './device-list.jsx'
+import XiaoBoard from '../xiao-board/xiao-board.jsx'
+import BoardFamily from '../board-family/board-family.jsx'
 
 import UploadCode from '../../containers/upload-code.jsx';
 
@@ -244,54 +245,7 @@ const DeviceSelectorComponent = (props) => {
             }
         )}>
             <div>
-                <DeviceListComponent
-                    editingTarget={editingTarget}
-                    hoveredTarget={hoveredTarget}
-                    items={sprites}
-                    raised={raised}
-                    selectedId={editingTarget}
-                    onDrop={onDrop}
-                    getIconUrl={getIconUrl}
-                    onDeleteDevice={onDeleteDevice}
-                    onDuplicateDevice={onDuplicateDevice}
-                    onSelectDevice={onSelectDevice}
-                    onOpenLinkView={onOpenLinkView}
-                />
-                <Box className={styles.btnsWrapper}>
-                    <Box className={styles.deviceSelectorFuncWrapper}>
-                        <Box
-                            className={styles.deviceSelectorActionBtn}
-                            onClick={isProjectSaving ? null : onAddDevice}>
-                            <img src={iconExtend} className={styles.iconDeviceAdd} />
-                            <Box>{addDevice}</Box>
-                        </Box>
-                        <Box className={styles.dividerVertical} />
-                        <Box
-                            className={styles.deviceSelectorActionBtn}
-                            onClick={onLinkDevice}>
-                            <img src={iconLink} className={styles.iconDeviceLink} />
-                            <Box>{linkDevice}</Box>
-                        </Box>
-                    </Box>
-                    {/* 横向分割线 Horizontal Divider */}
-                    <Box className={styles.dividerHorizontal} />
-                    {/* 支持在线、离线模式  Support online/offline mode */}
-                    {alltSupport &&
-                        (<Box className={styles.btnTrggleWrapper}>
-                            <div className={styles.btnTrggleFlow}>
-                                {funcDebugModeLabel}
-                            </div>
-                            <div className={styles.btnTrggleFlow}>
-                                {alltSupportView}
-                            </div>
-                        </Box>)
-                    }
-                    {/* 横向分割线 Horizontal Divider */}
-                    {alltSupport && <Box className={styles.dividerHorizontal} />}
-                    {/* 上传按钮区域  Update button area */}
-                    <div style={{ marginTop: "0.63rem" }}>
-                        <UploadCode onRapidUpgrade={() => { onRescueProcess(editingDevice) }} />
-                    </div>
+                <BoardFamily />
                     {/* 只支持离线模式 */}
                     {/* {
                     (isOnlySupportOffline && !isShowBurnEntrance) &&
@@ -329,7 +283,6 @@ const DeviceSelectorComponent = (props) => {
                         </Box>
                     )
                 } */}
-                </Box>
             </div>
             {/* 显示G0正确手持方法  Show how to hold G0 correctly */}
             <div style={{ flexGrow: 1, flexBasis: 0, overflow: 'auto' }}>
@@ -337,6 +290,7 @@ const DeviceSelectorComponent = (props) => {
                     isGroveZero &&
                     <G0HoldMethodComponent />
                 }
+                <XiaoBoard />
             </div>
 
             {/* 物理设备列表  List for physical devices */}

@@ -710,7 +710,6 @@ class MenuBar extends React.Component {
                         <div
                             className={classNames(styles.menuBarItem, styles.hoverable, styles.languageMenu)}
                             onMouseUp={this.props.onClickLanguage}
-
                         >
                             <div
                                 className={classNames(styles.menuBarItemGrounp, styles.imgIconMargin)}>
@@ -719,105 +718,26 @@ class MenuBar extends React.Component {
                                     src={languageIcon}
                                 />
                             </div>
-                            {
-                                <MenuBarMenu
-                                    className={classNames(styles.menuBarMenu)}
-                                    open={this.props.languageMenuOpen}
-                                    place={this.props.isRtl ? 'left' : 'right'}
-                                    onRequestClose={this.props.onRequestCloseLanguage}
-                                >
-                                    {
-                                        Object.keys(locales)
-                                            .filter(l => !ignore.includes(l))
-                                            .map(locale => (
-                                                <MenuItem
-                                                    key={locale}
-                                                    onClick={() => this.handleLanguageChange(locale)}
-                                                >
-                                                    {locales[locale].name}
-                                                </MenuItem>
-                                            ))
-                                    }
-                                </MenuBarMenu>
-                            }
-                        </div>
-                        <Divider className={classNames(styles.divider)} />
-                        <div
-                            className={classNames(styles.menuBarItem, styles.hoverable, {
-                                [styles.active]: this.props.fileMenuOpen
-                            })}
-                            onMouseUp={this.props.onClickFile}
-                        >
-                            <div
-                                className={styles.menuBarItemGrounp}>
-                                <img
-                                    className={styles.imgIcon}
-                                    src={iconFile} 
-                                />
-                                <FormattedMessage
-                                    defaultMessage="Files"
-                                    description="Text for file dropdown menu"
-                                    id="gui.menuBar.file"
-                                />
-                            </div>
                             <MenuBarMenu
                                 className={classNames(styles.menuBarMenu)}
-                                open={this.props.fileMenuOpen}
+                                open={this.props.languageMenuOpen}
                                 place={this.props.isRtl ? 'left' : 'right'}
-                                onRequestClose={this.props.onRequestCloseFile}
+                                onRequestClose={this.props.onRequestCloseLanguage}
                             >
-                                {/* for now, only enable New when there is no session */}
-                                <MenuItem
-                                    onClick={this.handleClickNew}
-                                >
-                                    <FormattedMessage
-                                        defaultMessage="New"
-                                        description="Menu bar item for creating a new project"
-                                        id="gui.menuBar.new"
-                                    />
-                                </MenuItem>
-
-                                <SBFileUploader
-                                    onOpenLocalSelectedProject={this.handleClickOpenLocalProject}
-                                >
-                                    {(renderFileInput, loadProject) => (
-                                        <MenuItem
-                                            onClick={loadProject}
-                                        >
-                                            <FormattedMessage
-                                                defaultMessage="Open local projects"
-                                                id="gui.menuBar.openLocalProject"
-                                            />
-                                            {renderFileInput()}
-                                        </MenuItem>
-                                    )}
-                                </SBFileUploader>                                
-                                <MenuItem
-                                    onClick={this.handleClickDownloadProject}>
-                                    <FormattedMessage
-                                        defaultMessage="Download to your computer"
-                                        id="gui.menuBar.downloadToComputer"
-                                    />
-                                </MenuItem>
+                                {
+                                    Object.keys(locales)
+                                        .filter(l => !ignore.includes(l))
+                                        .map(locale => (
+                                            <MenuItem
+                                                key={locale}
+                                                onClick={() => this.handleLanguageChange(locale)}
+                                            >
+                                                {locales[locale].name}
+                                            </MenuItem>
+                                        ))
+                                }
                             </MenuBarMenu>
                         </div>
-                    </div>
-                </div>
-                <div className={styles.projectWrapper}>
-                    <div className={classNames(styles.menuBarItem, styles.growable)}>
-                        <ProjectTitleInput
-                            className={classNames(styles.titleFieldGrowable)}
-                            onUpdateProjectTitle={this.props.onSetProjectTitle}
-                        />
-                    </div>
-
-                    <div onClick={!isSaving ? this.handleClickSave : null}
-                        className={classNames(styles.saveButton)}>
-                        {!isSaving && <img src={iconSave} className={styles.savePic} />}
-                        {isSaving && <img src={spinner} />}
-                        {!isSaving && <span style={{ whiteSpace: 'nowrap' }}>{saveNowMessage}</span>}
-                        {isSaving && <span style={{ color: '#ABB9C6', whiteSpace: 'nowrap' }}>{savingMessage}</span>}
-
                     </div>
                 </div>
                 {/* show the proper UI in the account menu, given whether the user is

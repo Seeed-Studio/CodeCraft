@@ -1,8 +1,13 @@
 const UPDATE_TOOLBOX = 'scratch-gui/toolbox/UPDATE_TOOLBOX';
-import makeToolboxXML from '../lib/make-toolbox-xml';
+import makeDeviceToolboxXML from '../lib/toolboxs/toolbox-1010-xml';
+import {getFamily} from '../lib/xiao-grove-ports';
 
 const initialState = {
-    toolboxXML: makeToolboxXML(true)
+    toolboxXML: makeDeviceToolboxXML({
+        key: 1010,
+        family: getFamily(),
+        xml: ''
+    })
 };
 
 const reducer = function (state, action) {

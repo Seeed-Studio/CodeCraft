@@ -1,7 +1,11 @@
 import ScratchBlocks from '../../../blocks';
 import injectGenerators from './generators/inject.js';
+import installXiaoPortFields from './xiao-grove-block-ports.js';
+import {installGroveCardMenus} from './grove-catalog.js';
 
 injectGenerators(ScratchBlocks);
+installXiaoPortFields(ScratchBlocks);
+installGroveCardMenus(ScratchBlocks);
 
 /**
  * Connect scratch blocks with the vm

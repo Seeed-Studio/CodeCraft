@@ -874,22 +874,20 @@ class VirtualMachine extends EventEmitter {
                 // Ensure unique sprite name
                 if (target.isSprite()) this.renameSprite(target.id, target.getName(), true);
             });
-            // Sets the editingTarget stageTarget
-            this.editingTarget = targets[0];
-            // Update the VM user's knowledge of targets and blocks on the workspace.
-            this.emitTargetsUpdate(false /* Don't emit project change */);
-            this.emitWorkspaceUpdate();
+            // Target order is not stable: projects without layerOrder get
+            // re-sorted with a NaN comparator, so index 2 is not always the device.
+            const deviceTarget = targets.find(target => target.getType() === 'device');
+            const spriteTarget = targets.find(target => target.getType() === 'sprite' && !target.isStage);
 
             // If extraObject not exists
             if (!projectJSON.hasOwnProperty('extraObject')) {
-                if (targets.length === 3) {
-                    this.editingTarget = targets[2];
-                    // Sets the activeTargetForStage's value
-                    // Sets the activeTargetForDevice's value
-                    this.activeTargetForStage = targets[1];
-                    this.activeTargetForDevice = this.editingTarget;
+                if (deviceTarget) {
+                    this.editingTarget = deviceTarget;
+                    this.activeTargetForStage = spriteTarget || targets[0];
+                    this.activeTargetForDevice = deviceTarget;
                 } else {
-                    this.editingTarget = targets[0];
+                    this.editingTarget = spriteTarget || targets[0];
+                    this.activeTargetForStage = this.editingTarget;
                 }
             }
             // If extraObject exists

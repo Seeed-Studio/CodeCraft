@@ -23,7 +23,7 @@ const UPDATE_PROJECT_SAVESTATE = 'scratch-gui/project-state/UPDATE_PROJECT_SAVES
 
 const UPDATE_AIMODEL_LOADING_STATE = 'scratch-gui/project-state/UPDATE_AIMODEL_LOADING_STATE';
 
-const defaultProjectId = '1001'; // hardcoded id of default project
+const defaultProjectId = '1010'; // Wio Terminal
 
 const LoadingState = keyMirror({
     NOT_LOADED: null,

@@ -45,7 +45,7 @@ const reducer = function (state, action) {
                         .map(device => {
                             return Object.assign({}
                                 , device
-                                , { featured: device.id === 1001 ? true : false });
+                                , { featured: device.id === 1010 ? true : false });
                         }),
                 }
             );

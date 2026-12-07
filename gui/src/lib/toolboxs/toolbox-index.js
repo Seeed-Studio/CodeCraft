@@ -1,4 +1,5 @@
 import makeToolboxXMLForStage from './toolbox-stage-xml.js';
+import makeToolboxXML1010 from './toolbox-1010-xml.js';
 
 /**
  * @param {Object} toolbox 
@@ -25,10 +26,12 @@ const makeToolboxXML = function (toolbox) {
     if ('sprite' === type) {
         return makeToolboxXMLForStage(isStage, targetId, extension.xml);
     }
-    // device mode
-    else {
-        return require(`./toolbox-${deviceId}-xml.js`).default(extension);
+    // La scheda usata da questa GUI è sempre la 1010: il require dinamico
+    // delle altre toolbox non deve poter sostituire i blocchi della scheda.
+    if (Number(deviceId) === 1010) {
+        return makeToolboxXML1010(extension);
     }
+    return require(`./toolbox-${deviceId}-xml.js`).default(extension);
 };
 
 export default makeToolboxXML;
